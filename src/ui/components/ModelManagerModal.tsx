@@ -237,6 +237,9 @@ export const ModelManagerModal: React.FC<ModelManagerModalProps> = ({
     const runtime = deviceCatalog?.runtime;
     if (!runtime) return '';
     if (!runtime.native) {
+      if (import.meta.env.MODE === 'pwa' && runtime.platform === 'web' && runtime.isMobile) {
+        return 'En iOS la IA local usa la CPU del navegador y puede tardar. La descarga requiere internet.';
+      }
       return runtime.isMobile
         ? 'Esta instalación no incluye el motor nativo: el WebView ejecuta wllama con un solo hilo; por eso solo se ofrece 0.5B.'
         : runtime.multithread

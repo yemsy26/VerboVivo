@@ -5,6 +5,8 @@ node_modules/
 
 # Build outputs
 dist/
+dist-web/
+.vercel/
 build/
 coverage/
 .nyc_output/
