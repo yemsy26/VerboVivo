@@ -242,7 +242,10 @@ function resolveTier(ramMb: number): DeviceTierName {
  */
 export function resolveInferenceRuntime(sysInfo: DeviceSystemInfo): InferenceRuntimeProfile {
   const platform = sysInfo.platform;
-  const isMobile = platform === 'android' || platform === 'capacitor';
+  const iosWeb = import.meta.env.MODE === 'pwa' && platform === 'web' &&
+    typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  const isMobile = iosWeb || platform === 'android' || platform === 'capacitor';
   const native = sysInfo.nativeInference?.available === true;
   const isolated = readCrossOriginIsolated(sysInfo);
   const hasSharedMemory = readSharedArrayBuffer(sysInfo);
@@ -516,7 +519,9 @@ export function buildDeviceCatalog(
       if (runtime.native) {
         hiddenSummary = `No se ofrecen ${names} en este teléfono: con ${(runtime.ramMb / 1024).toFixed(1)} GB de RAM no hay margen para el modelo, el contexto y Android a la vez. Para modelos mayores, conecta Ollama en tu PC.`;
       } else {
-        hiddenSummary = runtime.multithread
+        hiddenSummary = import.meta.env.MODE === 'pwa' && runtime.platform === 'web'
+          ? `Para reducir el uso de memoria en iOS se omiten los modelos ${names}.`
+          : runtime.multithread
           ? `No se ofrecen ${names} en este teléfono: el hardware no los sostiene con holgura. Para modelos mayores, conecta Ollama en tu PC.`
           : `No se ofrecen ${names} en este teléfono: esta instalación no incluye llama.cpp nativo y el WebView ejecuta wllama en un solo hilo. Para modelos mayores, instala el APK nativo o conecta Ollama en tu PC por Wi-Fi.`;
       }
@@ -572,7 +577,9 @@ export function buildDeviceCatalog(
       }
       statusMessage = `Tu teléfono reporta ${ramLabel} y el motor nativo (${runtime.nativeAbi ?? 'ABI local'}) puede usar ${runtime.threads} hilo(s) con ${acceleration}. El cerebro estándar es ${recommended.tamanoParametros}${recommended.id === 'STANDARD' ? '; 3B y 7B quedan como opción manual' : ''}. Solo se muestran los tamaños que caben con margen.${accelNote}`;
     } else {
-      statusMessage = runtime.multithread
+      statusMessage = import.meta.env.MODE === 'pwa' && runtime.platform === 'web'
+        ? 'En iOS, prueba primero 0.5B. El estudio bíblico funciona sin descargar un modelo.'
+        : runtime.multithread
         ? `Tu teléfono reporta ${ramLabel} y el WebView permite ${runtime.threads} hilo(s). El cerebro óptimo es ${recommended.tamanoParametros}; 3B y 7B no se ofrecen en un teléfono.`
         : `Tu teléfono reporta ${ramLabel}, pero esta instalación no incluye llama.cpp nativo y el WebView ejecuta wllama en un solo hilo. El cerebro óptimo es ${recommended.tamanoParametros}; 1.5B, 3B y 7B no se ofrecen porque no serían usables. Para respuestas rápidas, instala el APK nativo o conecta Ollama en tu PC por Wi-Fi.`;
     }

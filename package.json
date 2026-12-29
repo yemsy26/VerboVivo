@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:web": "tsc && vite build --mode pwa --outDir dist-web && node web/build.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
