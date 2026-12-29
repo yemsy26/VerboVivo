@@ -1,6 +1,6 @@
 # VerboVivo en iPhone
 
-1. Abre en Safari el enlace público de producción.
+1. Abre [VerboVivo](https://verbovivo.vercel.app/) en Safari.
 2. Pulsa **Compartir → Añadir a pantalla de inicio**. Activa **Abrir como app web** si aparece y pulsa **Añadir**.
 3. Con internet, abre VerboVivo desde el icono nuevo. Espera el aviso de que ya puedes usarlo sin conexión.
 4. Cierra la app, activa el modo avión y vuelve a abrirla desde el icono. Prueba una consulta como «Juan 3:16».

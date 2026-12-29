@@ -1,5 +1,7 @@
 # VerboVivo
 
+[Abrir VerboVivo en la web](https://verbovivo.vercel.app/) · [Instalar en iPhone y usar sin conexión](docs/IPHONE.md)
+
 > **Plataforma de estudio bíblico, exégesis y homilética offline-first**  
 > *Canon verificado, diálogo teológico con memoria y conexión opcional a un modelo local.*
 

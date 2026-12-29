@@ -245,7 +245,7 @@ export function resolveInferenceRuntime(sysInfo: DeviceSystemInfo): InferenceRun
   const iosWeb = import.meta.env.MODE === 'pwa' && platform === 'web' &&
     typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
-  const isMobile = platform === 'android' || platform === 'capacitor' || iosWeb;
+  const isMobile = iosWeb || platform === 'android' || platform === 'capacitor';
   const native = sysInfo.nativeInference?.available === true;
   const isolated = readCrossOriginIsolated(sysInfo);
   const hasSharedMemory = readSharedArrayBuffer(sysInfo);
